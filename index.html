@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090b13">
+  <meta name="description" content="Discover anime, explore episodes, and watch videos embedded from YouTube.">
+  <title>Yume — Anime, your way</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://graphql.anilist.co">
+  <link rel="preconnect" href="https://s4.anilist.co">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+    <header class="topbar">
+    <a class="brand" href="#" aria-label="Yume home"><span class="brand-mark">夢</span><span>yume<span class="brand-dot">.</span></span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a class="active" href="#home">Home</a><a href="#browse">Browse</a><a href="#watchlist">My List</a>
+    </nav>
+    <div class="header-actions">
+      <label class="search-wrap"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Search anime..." autocomplete="off"></label>
+      <button class="avatar" type="button" title="Demo profile">U</button>
+    </div>
+  </header>
+
+  <main id="home">
+    <div class="hero-wrap">
+      <div class="hero-backdrop" id="heroBackdrop"></div>
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> YOUR NEXT OBSESSION STARTS HERE</div>
+          <h1>Find your next<br><em>great adventure.</em></h1>
+          <p class="hero-description">Explore worlds worth getting lost in. Discover your next favourite anime and keep every episode close.</p>
+          <div class="hero-buttons">
+            <button class="button button-primary" id="exploreBtn"><span>Explore anime</span><span>↗</span></button>
+            <button class="button button-ghost" id="howBtn"><span class="play-small">▶</span> How it works</button>
+          </div>
+          <div class="hero-meta"><span><i class="meta-dot"></i> CURATED DISCOVERY</span><span>•</span><span>YOUR PERSONAL ANIME HUB</span></div>
+        </div>
+        <div class="hero-art" aria-label="Featured anime">
+          <div class="fan-glow" id="fanGlow"></div>
+          <div class="fan" id="heroFan"></div>
+          <div class="hero-caption"><b id="heroTitle"></b><span id="heroSub"></span><div class="hero-dots" id="heroDots"></div></div>
+        </div>
+      </section>
+    </div>
+
+    <section class="stats-strip">
+      <div><strong>DISCOVER</strong><span>Stories across every genre</span></div>
+      <div><strong>COLLECT</strong><span>Save titles to your own list</span></div>
+      <div><strong>WATCH</strong><span>Play permitted YouTube embeds</span></div>
+      <div class="strip-symbol">夢</div>
+    </section>
+
+    <section class="section" id="browse">
+      <div class="section-heading">
+        <div><p class="section-kicker">A WORLD OF STORIES</p><h2>Explore the <em>collection.</em></h2></div>
+        <div class="section-side-note">Find something worth staying up for <span>↘</span></div>
+      </div>
+      <div class="filter-row" id="genreFilters" role="group" aria-label="Filter by genre"></div>
+      <div class="results-line"><span id="resultsCount">22 TITLES</span><span>COVER ART VIA ANILIST</span></div>
+      <div class="anime-grid" id="animeGrid"></div>
+      <div class="empty-state hidden" id="emptyState"><span>☾</span><h3>No titles found</h3><p>Try another search or choose a different genre.</p></div>
+    </section>
+
+    <section class="watchlist-section section" id="watchlist">
+      <div class="section-heading compact-heading"><div><p class="section-kicker">KEEP THEM CLOSE</p><h2>Your <em>watchlist.</em></h2></div><span class="watchlist-count" id="watchlistCount">0 SAVED</span></div>
+      <div class="watchlist-content" id="watchlistContent"><div class="watchlist-empty">Your list is waiting for its first adventure. Save a title using the bookmark icon.</div></div>
+    </section>
+
+    <section class="bottom-cta">
+      <div><p class="section-kicker">A NOTE BEFORE YOU WATCH</p><h2>Good stories deserve<br><em>good sources.</em></h2></div>
+      <p>Yume does not host video files. Add YouTube videos that you own, are authorized to use, or that are officially made available for embedding.</p>
+      <a href="#footer" class="text-link">Read the guide <span>↗</span></a>
+    </section>
+  </main>
+
+  <footer id="footer">
+    <a class="brand footer-brand" href="#"><span class="brand-mark">夢</span><span>yume<span class="brand-dot">.</span></span></a>
+    <p>ANIME DISCOVERY, MADE YOURS.</p>
+    <span>© <span id="year"></span> YUME · A FAN-MADE DEMO · COVER ART COURTESY OF <a href="https://anilist.co" target="_blank" rel="noopener noreferrer">ANILIST</a></span>
+  </footer>
+
+  <dialog id="playerDialog" class="player-dialog">
+    <div class="dialog-top"><div><span class="live-dot"></span><span id="playerEyebrow">NOW PLAYING</span></div><button class="close-dialog" id="closePlayer" aria-label="Close player">×</button></div>
+    <div class="player-frame" id="playerFrame"><div class="player-placeholder"><span>▶</span><b>Video not configured</b><p>Add an authorized YouTube video ID in <code>assets/app.js</code> to enable playback.</p></div></div>
+    <div class="episode-controls">
+      <div class="episode-picker-wrap">
+        <label for="episodeSelect">CHOOSE EPISODE</label>
+        <select id="episodeSelect" aria-label="Choose episode"></select>
+      </div>
+      <div class="episode-nav">
+        <button class="episode-button" id="prevEpisode" type="button">← Previous</button>
+        <span id="episodePosition">Episode 1 of 23</span>
+        <button class="episode-button" id="nextEpisode" type="button">Next →</button>
+      </div>
+    </div>
+    <p class="embed-notice">Episodes play from chapter timestamps in official Muse Asia compilations. Some titles are season-specific, and YouTube may restrict embedding or regional playback.</p>
+    <div class="player-details"><div class="player-cover" id="playerCover"></div><div class="player-title-area"><p class="section-kicker" id="playerGenre">ANIME EPISODE</p><h2 id="playerTitle">Select a title</h2><p id="playerDescription"></p></div><span class="youtube-note">PLAYING VIA YOUTUBE</span></div>
+  </dialog>
+
+  <dialog id="infoDialog" class="info-dialog">
+    <button class="close-dialog info-close" id="closeInfo" aria-label="Close">×</button>
+    <p class="section-kicker">HOW YUME WORKS</p><h2>Your site.<br><em>Your collection.</em></h2>
+    <p>Yume is a front-end anime catalogue. Add title details and authorized YouTube video IDs in <code>assets/app.js</code>. Visitors can browse, search, filter by genre, save favourites, and watch videos through YouTube's official embedded player.</p>
+    <p class="legal-note">Embedding does not grant copyright permission. Do not add unauthorized full episodes. Some videos may have embedding disabled by their owners.</p>
+  </dialog>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>
